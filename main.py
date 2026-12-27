@@ -9,6 +9,8 @@ EXCUSE = (
 
 
 def main() -> None:
+    # The contest caps the line at 160 characters; fail loudly if it grows.
+    assert len(EXCUSE) <= 160, f"excuse is {len(EXCUSE)} characters, over the 160 cap"
     output_dir = pathlib.Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
